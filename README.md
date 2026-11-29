@@ -1,69 +1,93 @@
-# Portfolio (Next.js + Tailwind)
+# My Portfolio
 
-## Quick start
+Website portofolio pribadi Ataya Nafis Rizqulah yang dibangun dengan Next.js (App Router), React, TypeScript, dan Tailwind CSS. Halaman ini menampilkan profil singkat, daftar proyek beserta galeri screenshot, keahlian teknis, riwayat pendidikan, pengalaman, prestasi, serta formulir kontak.
+
+## Fitur
+
+- Pergantian bahasa Indonesia dan Inggris (ID / EN) melalui tombol di header, dengan preferensi tersimpan di `localStorage` dan deteksi bahasa browser saat kunjungan pertama.
+- Header sticky dengan sliding indicator bar dan scroll spy untuk 8 section (`Home`, `Tentang Saya`, `Projects`, `Skills`, `Pendidikan`, `Pengalaman`, `Prestasi`, `Kontak`), serta menu drawer untuk layar mobile.
+- Modal detail proyek berisi galeri screenshot dengan navigasi tombol maupun keyboard (`ArrowLeft`, `ArrowRight`, `Escape`).
+- Lightbox untuk melihat gambar prestasi dalam ukuran penuh.
+- Tombol unduh CV yang mengarah ke `public/CV.pdf`.
+- Formulir kontak berbasis EmailJS dengan validasi input dan status pengiriman.
+
+## Teknologi
+
+- Next.js 16 (App Router, Turbopack)
+- React 19 dan TypeScript 5
+- Tailwind CSS v4
+- `@emailjs/browser`
+- Tipografi Google Fonts: `Poppins` (heading) dan `Inter` (body)
+
+## Menjalankan Proyek
+
+Pastikan Node.js sudah terpasang, lalu jalankan:
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Edit konten
+Buka `http://localhost:3000` di browser.
 
-- Data utama ada di `src/data/portfolio.ts` (nama, title, about, skills, experience, achievements, projects, sosial media).
-
-## Asset yang perlu kamu sediakan
-
-- **Foto profil**.
-- **CV PDF**: letakkan file di `public/cv.pdf` supaya tombol **Download CV** berfungsi.
-- **Screenshot project**: letakkan di `public/`.
-
-## EmailJS (contact form)
-
-1. Copy `.env.example` → `.env.local`
-2. Isi:
-   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
-   - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
-   - `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`
-
-Field yang dikirim:
-- `name`
-- `from_email`
-- `message`
-- `to_email`
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
+Perintah lainnya:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build   # Build versi produksi
+npm run start   # Menjalankan hasil build produksi
+npm run lint    # Menjalankan pemeriksaan ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur Utama
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+public/
+  CV.pdf                     # Berkas CV yang diunduh dari tombol Download CV
+  Me_.webp                   # Foto profil
+  *.jpeg / *.webp            # Aset screenshot proyek dan prestasi
+src/
+  app/
+    globals.css              # Token warna dan konfigurasi Tailwind v4
+    layout.tsx               # Root layout, font (Inter & Poppins), LocaleProvider
+    page.tsx                 # Halaman utama seluruh section portofolio
+  components/
+    LanguageSwitcher.tsx     # Tombol ganti bahasa ID / EN
+    Navbar.tsx               # Header navigasi desktop & mobile + sliding indicator
+    ProjectModal.tsx         # Modal detail dan galeri screenshot proyek
+    Section.tsx              # Pembungkus standar tiap section
+    SkillPill.tsx            # Kartu item skill beserta level
+    Timeline.tsx             # Komponen timeline vertikal untuk pengalaman
+  data/
+    portfolio.ts             # Data konten utama (Bahasa Indonesia) dan daftar aset
+    portfolio.en.ts          # Lapisan konten Bahasa Inggris
+  lib/
+    i18n.ts                  # Kamus label UI untuk ID dan EN
+    locale-context.tsx       # Context bahasa dan sinkronisasi screenshot proyek
+    sections.ts              # Daftar ID section untuk navigasi dan scroll spy
+    useActiveSection.ts      # Hook deteksi section aktif saat scroll
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Mengubah Konten dan Aset
 
-## Learn More
+- Edit profil, proyek, daftar skill, pendidikan, pengalaman, dan prestasi bahasa Indonesia di `src/data/portfolio.ts`.
+- Edit terjemahan bahasa Inggris di `src/data/portfolio.en.ts`. Daftar `screenshots` proyek otomatis diambil dari `src/data/portfolio.ts` berdasarkan `id` proyek.
+- Edit teks label antarmuka (navigasi, tombol, pesan form) di `src/lib/i18n.ts`.
+- Simpan berkas CV terbaru di `public/CV.pdf` dan aset gambar proyek di dalam folder `public/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Konfigurasi EmailJS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Buat berkas `.env.local` di root proyek dan isi variabel berikut:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
+```
 
-## Deploy on Vercel
+Parameter yang dikirim ke template EmailJS:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `from_name`
+- `from_email`
+- `subject`
+- `message`
+- `to_email`
