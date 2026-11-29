@@ -1,4 +1,4 @@
-import type { Achievement, ExperienceItem, Project } from "./portfolio";
+import type { Achievement, EducationItem, ExperienceItem, Project } from "./portfolio";
 
 // English content layer. Titles / names that are proper nouns are kept as-is.
 
@@ -6,27 +6,16 @@ export const profileEn = {
   tagline:
     "Creating responsive application solutions with clean design and reliable functionality.",
   about:
-    "I'm interested in web and desktop application development, with hands-on experience using Laravel, PHP, Node.js, TypeScript, React, Next.js, Tailwind CSS, Bootstrap, Visual Basic, MySQL, and Microsoft SQL Server. I have the skills to build applications that are responsive, functional, and aligned with user needs. I keep improving both my technical abilities and my teamwork to create effective, high-quality solutions.",
+    "I build web and desktop applications, including internal company systems, company profiles, and school websites. On the web side, I work with Laravel, React, Next.js, Node.js, TypeScript, JavaScript, Tailwind CSS, and Bootstrap. For desktop development, I use Visual Basic (VB.NET) and C#, with MySQL and Microsoft SQL Server for databases. In daily work, I also use Git, Figma, and Ms Office for collaboration and documentation.\n\nDuring my Software Developer Internship at PT TEKNOPRO SUKSES PERSADA (July to October 2025), I built internal systems for project tracking, procurement, and order management, along with the company profile website. Before that, I worked as a Front End Developer at SM Dev Creative and contributed to revamping the official website of SMK Telekomunikasi Telesandi Bekasi. Outside software development, I served as a Lecturer and Deputy at the SMK Telekomunikasi Telesandi English Club and won 2nd Place in the High School/Vocational Front End Dev Competition at ITecno Cup 2025.",
 } as const;
 
 export const projectsEn: Project[] = [
-  {
-    id: "project-1",
-    title: "Vendor Management",
-    description:
-      "A vendor management website that lets users manage vendor information, including name, address, contacts, and the products they offer. The app also provides features to add, edit, and delete vendor data with ease.",
-    tools: ["PHP", "MySQL"],
-    screenshots: [
-      { label: "Screenshot 1", src: "/Screevendor-management-1.webp" },
-      { label: "Screenshot 2", src: "/vendor-management-2.webp" },
-    ],
-  },
   {
     id: "project-2",
     title: "Integration Tracker App",
     description:
       "An Integration Tracker App website built to simplify recording the project development process for the place where I did my internship.",
-    tools: ["Laravel", "MySQL"],
+    tools: ["Laravel", "MySQL", "Tailwind CSS"],
     screenshots: [],
   },
   {
@@ -44,6 +33,48 @@ export const projectsEn: Project[] = [
       "A revamp of the official SMK Telekomunikasi Telesandi Bekasi website, done by me and my team, aimed at refreshing the look and improving the school website's functionality.",
     tools: ["Laravel", "Tailwind CSS"],
     screenshots: [],
+  },
+  {
+    id: "project-5",
+    title: "Sistem Pengadaan",
+    description:
+      "A web application for managing item master data, suppliers, Purchase Orders (PO), incoming goods receiving, outgoing item requests, stock movement history, and reports.",
+    tools: ["Laravel", "Tailwind CSS", "MySQL"],
+    screenshots: [],
+  },
+  {
+    id: "project-6",
+    title: "Sistem Pemesanan",
+    description:
+      "Order and project management for PT. TEKNOPRO SUKSES PERSADA. The application handles project and PO data, tracks production stages through delivery, supports staged payments (90% down payment and 10% final payment), verifies transfer receipts, generates PDF Quotations and Invoices, and exports data to CSV.",
+    tools: [],
+    screenshots: [],
+  },
+];
+
+export const educationsEn: EducationItem[] = [
+  {
+    id: "edu-1",
+    institution: "Cakrawala University",
+    degree: "Computer Science",
+    location: "Jakarta Selatan, Indonesia",
+    period: "Sep 2026",
+    bullets: [
+      "Studying Computer Science at Cakrawala University, South Jakarta.",
+    ],
+  },
+  {
+    id: "edu-2",
+    institution: "SMK Telekomunikasi Telesandi Bekasi",
+    degree: "Vocational School Graduate, Software Engineering (Rekayasa Perangkat Lunak)",
+    location: "Tambun Selatan, Kab. Bekasi, Indonesia",
+    period: "Jul 2023 - Jul 2026",
+    bullets: [
+      "Studied and built web and desktop applications in the Software Engineering program.",
+      "Worked as a Front End Developer at SM Dev Creative and contributed to revamping the official website of SMK Telekomunikasi Telesandi Bekasi.",
+      "Served as Deputy and Lecturer at the English Club and Logistic Staff at Syntax Community.",
+      "Won 2nd Place in the High School/Vocational Front End Dev Competition at ITecno Cup 2025.",
+    ],
   },
 ];
 

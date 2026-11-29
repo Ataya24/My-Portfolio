@@ -2,9 +2,9 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getDictionary, locales, translations, type Dictionary, type Locale } from "@/lib/i18n";
-import type { Achievement, ExperienceItem, Project } from "@/data/portfolio";
-import { profile, projects as projectsId, experiences as experiencesId, achievements as achievementsId } from "@/data/portfolio";
-import { profileEn, projectsEn, experiencesEn, achievementsEn } from "@/data/portfolio.en";
+import type { Achievement, EducationItem, ExperienceItem, Project } from "@/data/portfolio";
+import { profile, projects as projectsId, educations as educationsId, experiences as experiencesId, achievements as achievementsId } from "@/data/portfolio";
+import { profileEn, projectsEn, educationsEn, experiencesEn, achievementsEn } from "@/data/portfolio.en";
 
 export type LocalizedContent = {
   locale: Locale;
@@ -13,6 +13,7 @@ export type LocalizedContent = {
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
   projects: Project[];
+  educations: EducationItem[];
   experiences: ExperienceItem[];
   achievements: Achievement[];
   about: string;
@@ -67,6 +68,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       setLocale,
       toggleLocale: () => setLocale(isEn ? "id" : "en"),
       projects: isEn ? withScreenshots(projectsEn, projectsId) : projectsId,
+      educations: isEn ? educationsEn : educationsId,
       experiences: isEn ? experiencesEn : experiencesId,
       achievements: isEn ? achievementsEn : achievementsId,
       about: isEn ? profileEn.about : profile.about,

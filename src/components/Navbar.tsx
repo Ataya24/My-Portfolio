@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { sections, type SectionId } from "@/lib/sections";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useLocale } from "@/lib/locale-context";
@@ -9,18 +9,54 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 function scrollToSection(id: SectionId) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
 }
 
 export function Navbar() {
   const { active, setActive } = useActiveSection();
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
+  const buttonRefs = useRef<Partial<Record<SectionId, HTMLButtonElement | null>>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
   const items = useMemo(
     () => sections.map((s) => ({ id: s.id, label: t.nav[s.id] })),
     [t],
   );
   const mobileCloseMs = 300;
+  const scrollLockMs = 900;
+
+  const syncIndicator = useCallback(() => {
+    const activeBtn = buttonRefs.current[active];
+    if (!activeBtn) return;
+    setIndicator({
+      left: activeBtn.offsetLeft,
+      width: activeBtn.offsetWidth,
+      ready: true,
+    });
+  }, [active]);
+
+  useLayoutEffect(() => {
+    syncIndicator();
+  }, [syncIndicator, items]);
+
+  useEffect(() => {
+    const navEl = navRef.current;
+    if (!navEl || typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", syncIndicator);
+      return () => window.removeEventListener("resize", syncIndicator);
+    }
+
+    const observer = new ResizeObserver(syncIndicator);
+    observer.observe(navEl);
+    return () => observer.disconnect();
+  }, [syncIndicator]);
 
   useEffect(() => {
     if (!open) return;
@@ -36,9 +72,9 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <button
           type="button"
-          className="font-heading text-lg font-semibold tracking-tight"
+          className="cursor-pointer font-heading text-lg font-semibold tracking-tight"
           onClick={() => {
-            setActive("home");
+            setActive("home", scrollLockMs);
             scrollToSection("home");
           }}
           aria-label={t.a11y.goHome}
@@ -47,41 +83,52 @@ export function Navbar() {
         </button>
 
         <div className="flex items-center gap-3">
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          <nav
+            ref={navRef}
+            className="relative hidden items-center gap-4 lg:gap-7 md:flex"
+            aria-label="Primary"
+          >
             {items.map((s) => {
               const isActive = s.id === active;
               return (
                 <button
                   key={s.id}
+                  ref={(el) => {
+                    buttonRefs.current[s.id] = el;
+                  }}
                   type="button"
                   onClick={() => {
-                    setActive(s.id);
+                    setActive(s.id, scrollLockMs);
                     scrollToSection(s.id);
                   }}
                   className={[
-                    "relative text-[15px] font-medium transition-colors",
+                    "cursor-pointer relative py-1 text-[15px] font-medium transition-colors",
                     isActive ? "text-foreground" : "text-foreground/70 hover:text-foreground",
                   ].join(" ")}
                   aria-current={isActive ? "page" : undefined}
                 >
                   {s.label}
-                  <span
-                    aria-hidden="true"
-                    className={[
-                      "absolute -bottom-2 left-0 h-0.5 w-full origin-left rounded bg-accent transition-transform",
-                      isActive ? "scale-x-100" : "scale-x-0",
-                    ].join(" ")}
-                  />
                 </button>
               );
             })}
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${indicator.left}px)`,
+                width: `${indicator.width}px`,
+              }}
+              className={[
+                "pointer-events-none absolute -bottom-1.5 left-0 h-0.5 rounded bg-accent transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none",
+                indicator.ready ? "opacity-100" : "opacity-0",
+              ].join(" ")}
+            />
           </nav>
 
           <LanguageSwitcher />
 
           <button
             type="button"
-            className="relative inline-flex h-12 w-12 items-center justify-center rounded-xl border border-black/10 bg-card md:hidden"
+            className="cursor-pointer relative inline-flex h-12 w-12 items-center justify-center rounded-xl border border-black/10 bg-card md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -131,13 +178,11 @@ export function Navbar() {
                   type="button"
                   onClick={() => {
                     setOpen(false);
-                    setActive(s.id);
-                    // Wait for the mobile menu close animation to finish,
-                    // so the final scroll position doesn't end up "in between".
+                    setActive(s.id, mobileCloseMs + scrollLockMs);
                     window.setTimeout(() => scrollToSection(s.id), mobileCloseMs);
                   }}
                   className={[
-                    "flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium",
+                    "cursor-pointer flex items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium",
                     isActive
                       ? "bg-accent/10 text-foreground"
                       : "text-foreground/80 hover:bg-black/5 hover:text-foreground",

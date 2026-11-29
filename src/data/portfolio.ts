@@ -8,6 +8,15 @@ export type Project = {
   screenshots: { label: string; src: string }[];
 };
 
+export type EducationItem = {
+  id: string;
+  institution: string;
+  degree?: string;
+  location: string;
+  period: string;
+  bullets: string[];
+};
+
 export type ExperienceItem = {
   id: string;
   title: string;
@@ -30,7 +39,7 @@ export const profile = {
   tagline:
     "Menciptakan solusi aplikasi yang responsif dengan desain yang bersih dan fungsionalitas yang andal.",
   about:
-    "Saya memiliki ketertarikan pada pengembangan aplikasi web dan desktop dengan pengalaman menggunakan Laravel, PHP, Node.js, TypeScript, React, Next.js, Tailwind CSS, Bootstrap, Visual Basic, MySQL, dan Microsoft SQL Server. Dan saya memiliki keahlian untuk membangun aplikasi yang responsif, fungsional, dan sesuai pada kebutuhan pengguna. Saya terus mengembangkan kemampuan diri saya serta kemampuan kerja sama tim untuk menciptakan solusi yang efektif dan berkualitas.",
+    "Saya mengembangkan aplikasi web dan desktop, termasuk sistem internal perusahaan, website company profile, dan website sekolah. Di sisi web, saya bekerja dengan Laravel, React, Next.js, Node.js, TypeScript, JavaScript, Tailwind CSS, dan Bootstrap. Untuk aplikasi desktop, saya menggunakan Visual Basic (VB.NET) dan C#, dengan MySQL dan Microsoft SQL Server sebagai basis data. Dalam pengerjaan sehari-hari, saya juga menggunakan Git, Figma, dan Ms Office untuk kolaborasi dan dokumentasi.\n\nSelama magang sebagai Software Developer Intern di PT TEKNOPRO SUKSES PERSADA (Juli hingga Oktober 2025), saya membangun sistem pelacakan proyek, pengadaan, pemesanan, serta website company profile. Sebelumnya, saya berperan sebagai Front End Developer di SM Dev Creative dan ikut merombak website resmi SMK Telekomunikasi Telesandi Bekasi. Di luar pengembangan perangkat lunak, saya aktif sebagai Pengajar dan Wakil Ketua English Club SMK Telekomunikasi Telesandi, serta meraih Juara 2 Front End Dev Competition kategori SMA/K pada ITecno Cup 2025.",
   email: "atayanafisrizqulah@gmail.com",
   photo: "/Me_.webp",
   socials: {
@@ -43,38 +52,21 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    id: "project-1",
-    title: "Vendor Management",
-    description:
-      "Sebuah website manajemen vendor yang memungkinkan pengguna untuk mengelola informasi vendor, termasuk nama, alamat, kontak, dan produk yang mereka tawarkan. Aplikasi ini juga menyediakan fitur untuk menambahkan, mengedit, dan menghapus data vendor dengan mudah.",
-    tools: ["PHP", "MySQL"],
-    screenshots: [
-      { label: "Screenshot 1", src: "/Screevendor-management-1.webp" },
-      { label: "Screenshot 2", src: "/vendor-management-2.webp" },
-    ],
-  },
-
-  {
     id: "project-2",
-    title: "Integration Tracker App",
+    title: "System Integration Tracker",
     description:
-      "Website Integration Tracker App yang bertujuan untuk membuat serta memudahkan pencatatan proses pembuatan proyek yang diperuntukan perusahaan tempat saya magang.",
-    tools: ["Laravel", "MySQL"],
+      "Website Integration Tracker App yang bertujuan untuk membuat serta memudahkan pencatatan proses pembuatan proyek yang diperuntukan untuk PT. Teknopro Sukses Persada.",
+    tools: ["Laravel", "MySQL", "Tailwind CSS"],
     screenshots: [
-      { label: "Screenshot 1", src: "/login-integration.webp" },
-      { label: "Screenshot 2", src: "/logout-integration.webp" },
-      { label: "Screenshot 3", src: "/integration-tracker (1).webp" },
-      { label: "Screenshot 4", src: "/integration-tracker (2).webp" },
-      { label: "Screenshot 5", src: "/integration-tracker (3).webp" },
-      { label: "Screenshot 6", src: "/integration-tracker (4).webp" },
-      { label: "Screenshot 7", src: "/integration-tracker (5).webp" },
-      { label: "Screenshot 8", src: "/integration-tracker (6).webp" },
-      { label: "Screenshot 9", src: "/integration-tracker (7).webp" },
-      { label: "Screenshot 10", src: "/integration-tracker (8).webp" },
-      { label: "Screenshot 11", src: "/integration-tracker (9).webp" },
-      { label: "Screenshot 12", src: "/integration-tracker (10).webp" },
-      { label: "Screenshot 13", src: "/integration-tracker (11).webp" },
-      { label: "Screenshot 14", src: "/integration-tracker (12).webp" },
+      { label: "Screenshot 1", src: "/sit.jpeg" },
+      { label: "Screenshot 2", src: "/sit2.jpeg" },
+      { label: "Screenshot 3", src: "/sit3.jpeg" },
+      { label: "Screenshot 4", src: "/sit4.jpeg" },
+      { label: "Screenshot 5", src: "/sit5.jpeg" },
+      { label: "Screenshot 6", src: "/sit6.jpeg" },
+      { label: "Screenshot 7", src: "/sit7.jpeg" },
+      { label: "Screenshot 8", src: "/sit8.jpeg" },
+      { label: "Screenshot 9", src: "/sit9.jpeg" },
     ],
   },
   {
@@ -109,7 +101,7 @@ export const projects: Project[] = [
     title: "Perombakan Website Resmi SMK Telekomunikasi Telesandi Bekasi",
     description:
       "Perombakan website resmi SMK Telekomunikasi Telesandi Bekasi yang dikerjakan oleh saya tim saya dan bertujuan untuk memperbarui tampilan serta meningkatkan fungsionalitas website sekolah.",
-    tools: ["Laravel", "Tailwind CSS"],
+    tools: ["Laravel", "Tailwind CSS", "MySql"],
     screenshots: [
       { label: "Screenshot 1", src: "/web-smk-telesandi (1).webp" },
       { label: "Screenshot 2", src: "/web-smk-telesandi (2).webp" },
@@ -123,10 +115,52 @@ export const projects: Project[] = [
       { label: "Screenshot 10", src: "/web-smk-telesandi (10).webp" },
     ],
   },
+
+  {
+    id: "project-5",
+    title: "Sistem Pengadaan",
+    description:
+      "Aplikasi web untuk pengelolaan master barang, supplier, Purchase Order (PO), penerimaan barang masuk, permintaan barang keluar, riwayat pergerakan stok, serta laporan di PT. Teknopro Sukses Persada.",
+    tools: ["Laravel", "Tailwind CSS", "MySQL"],
+    screenshots: [
+      { label: "Screenshot 1", src: "/sp.jpeg" },
+      { label: "Screenshot 2", src: "/sp2.jpeg" },
+      { label: "Screenshot 3", src: "/sp3.jpeg" },
+      { label: "Screenshot 4", src: "/sp4.jpeg" },
+      { label: "Screenshot 5", src: "/sp5.jpeg" },
+      { label: "Screenshot 6", src: "/sp6.jpeg" },
+      { label: "Screenshot 7", src: "/sp7.jpeg" },
+      { label: "Screenshot 8", src: "/sp8.jpeg" },
+      { label: "Screenshot 9", src: "/sp9.jpeg" },
+      { label: "Screenshot 10", src: "/sp10.jpeg" },
+      { label: "Screenshot 11", src: "/sp11.jpeg" },
+      { label: "Screenshot 12", src: "/sp12.jpeg" },
+      { label: "Screenshot 13", src: "/sp13.jpeg" },
+      { label: "Screenshot 14", src: "/sp14.jpeg" },
+    ],
+  },
+
+  {
+    id: "project-6",
+    title: "Sistem Pemesanan",
+    description:
+      "Manajemen pemesanan dan proyek untuk PT. Teknopro Sukses Persada. Aplikasi ini menangani data proyek dan PO, pelacakan tahap produksi sampai pengiriman, pembayaran bertahap (DP 90% dan pelunasan 10%), verifikasi bukti transfer, pembuatan PDF Quotation dan Invoice, serta ekspor CSV.",
+    tools: ["Laravel", "Tailwind CSS", "MySQL"],
+    screenshots: [
+      { label: "Screenshot 1", src: "/spem.jpeg" },
+      { label: "Screenshot 2", src: "/spem2.jpeg" },
+      { label: "Screenshot 3", src: "/spem3.jpeg" },
+      { label: "Screenshot 4", src: "/spem4.jpeg" },
+      { label: "Screenshot 5", src: "/spem5.jpeg" },
+      { label: "Screenshot 6", src: "/spem6.jpeg" },
+      { label: "Screenshot 7", src: "/spem7.jpeg" },
+      { label: "Screenshot 8", src: "/spem8.jpeg" },
+      { label: "Screenshot 9", src: "/spem9.jpeg" },
+    ],
+  },
 ];
 
 export const skills: { name: string; level: SkillLevel }[] = [
-  { name: "PHP", level: "Advanced" },
   { name: "Laravel", level: "Intermediate" },
   { name: "TypeScript", level: "Intermediate" },
   { name: "Next.js", level: "Intermediate" },
@@ -134,8 +168,6 @@ export const skills: { name: string; level: SkillLevel }[] = [
   { name: "Node.js", level: "Intermediate" },
   { name: "Bootstrap", level: "Advanced" },
   { name: "Tailwind CSS", level: "Advanced" },
-  { name: "HTML", level: "Advanced" },
-  { name: "CSS", level: "Advanced" },
   { name: "JavaScript", level: "Intermediate" },
   { name: "Visual Basic(VB.NET)", level: "Intermediate" },
   { name: "C#", level: "Beginner" },
@@ -144,6 +176,32 @@ export const skills: { name: string; level: SkillLevel }[] = [
   { name: "Git", level: "Intermediate" },
   { name: "Ms Office", level: "Intermediate" },
   { name: "Figma", level: "Beginner" },
+];
+
+export const educations: EducationItem[] = [
+  {
+    id: "edu-1",
+    institution: "Cakrawala University",
+    degree: "Ilmu Komputer",
+    location: "Jakarta Selatan, Indonesia",
+    period: "Sep 2026",
+    bullets: [
+      "Menempuh pendidikan jurusan Ilmu Komputer di Cakrawala University, Jakarta Selatan.",
+    ],
+  },
+  {
+    id: "edu-2",
+    institution: "SMK Telekomunikasi Telesandi Bekasi",
+    degree: "Rekayasa Perangkat Lunak (SMK)",
+    location: "Tambun Selatan, Kab. Bekasi, Indonesia",
+    period: "Jul 2023 - Jul 2026",
+    bullets: [
+      "Mempelajari dan mengerjakan pengembangan aplikasi web serta desktop pada jurusan Rekayasa Perangkat Lunak.",
+      "Berperan sebagai Front End Developer di SM Dev Creative dan ikut merombak website resmi SMK Telekomunikasi Telesandi Bekasi.",
+      "Menjabat sebagai Wakil Ketua dan Pengajar di English Club serta Logistic Staff di Syntax Community.",
+      "Meraih Juara 2 Front End Dev Competition kategori SMA/K pada ITecno Cup 2025.",
+    ],
+  },
 ];
 
 export const experiences: ExperienceItem[] = [
