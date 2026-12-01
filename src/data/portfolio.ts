@@ -39,7 +39,7 @@ export const profile = {
   tagline:
     "Menciptakan solusi aplikasi yang responsif dengan desain yang bersih dan fungsionalitas yang andal.",
   about:
-    "Saya mengembangkan aplikasi web dan desktop, termasuk sistem internal perusahaan, website company profile, dan website sekolah. Di sisi web, saya bekerja dengan Laravel, React, Next.js, Node.js, TypeScript, JavaScript, Tailwind CSS, dan Bootstrap. Untuk aplikasi desktop, saya menggunakan Visual Basic (VB.NET) dan C#, dengan MySQL dan Microsoft SQL Server sebagai basis data. Dalam pengerjaan sehari-hari, saya juga menggunakan Git, Figma, dan Ms Office untuk kolaborasi dan dokumentasi.\n\nSelama magang sebagai Software Developer Intern di PT TEKNOPRO SUKSES PERSADA (Juli hingga Oktober 2025), saya membangun sistem pelacakan proyek, pengadaan, pemesanan, serta website company profile. Sebelumnya, saya berperan sebagai Front End Developer di SM Dev Creative dan ikut merombak website resmi SMK Telekomunikasi Telesandi Bekasi. Di luar pengembangan perangkat lunak, saya aktif sebagai Pengajar dan Wakil Ketua English Club SMK Telekomunikasi Telesandi, serta meraih Juara 2 Front End Dev Competition kategori SMA/K pada ITecno Cup 2025.",
+    "Saya mengembangkan aplikasi web dan desktop, termasuk sistem internal perusahaan, website company profile, dan website sekolah. Di sisi web, saya bekerja dengan Laravel, React, Next.js, Node.js, TypeScript, JavaScript, Tailwind CSS, dan Bootstrap. Untuk aplikasi desktop, saya menggunakan Visual Basic (VB.NET) dan C#, dengan MySQL dan Microsoft SQL Server sebagai basis data. Dalam pengerjaan sehari-hari, saya juga menggunakan Git, Figma, dan Ms Office untuk kolaborasi dan dokumentasi.",
   email: "atayanafisrizqulah@gmail.com",
   photo: "/Me_.webp",
   socials: {
