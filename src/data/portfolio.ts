@@ -39,7 +39,7 @@ export const profile = {
   tagline:
     "Menciptakan solusi aplikasi yang responsif dengan desain yang bersih dan fungsionalitas yang andal.",
   about:
-    "Saya mengembangkan aplikasi web dan desktop, termasuk sistem internal perusahaan, website company profile, dan website sekolah. Di sisi web, saya bekerja dengan Laravel, React, Next.js, Node.js, TypeScript, JavaScript, Tailwind CSS, dan Bootstrap. Untuk aplikasi desktop, saya menggunakan Visual Basic (VB.NET) dan C#, dengan MySQL dan Microsoft SQL Server sebagai basis data. Dalam pengerjaan sehari-hari, saya juga menggunakan Git, Figma, dan Ms Office untuk kolaborasi dan dokumentasi.",
+    "Saya adalah seorang Web dan Desktop Developer yang berfokus pada pengembangan aplikasi yang rapi, responsif, dan nyaman digunakan. Saat ini saya menempuh studi Ilmu Komputer di Cakrawala University setelah lulus dari jurusan Rekayasa Perangkat Lunak di SMK Telekomunikasi Telesandi Bekasi.\n\nSaya berpengalaman membangun berbagai aplikasi berbasis web, mulai dari website company profile, perombakan website sekolah, hingga sistem internal perusahaan seperti pelacakan proyek, pengadaan barang, dan manajemen pemesanan. Dalam pengerjaannya, saya banyak menggunakan React, Next.js, Laravel, TypeScript, Tailwind CSS, dan Bootstrap, serta VB.NET, C#, MySQL, dan Microsoft SQL Server untuk aplikasi desktop dan basis data. Selama magang di PT TEKNOPRO SUKSES PERSADA dan saat bergabung di SM Dev Creative, saya terbiasa berkolaborasi dengan tim menggunakan Git untuk mengembangkan fitur baru dan memelihara aplikasi.",
   email: "atayanafisrizqulah@gmail.com",
   photo: "/Me_.webp",
   socials: {
