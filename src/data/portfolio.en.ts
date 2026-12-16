@@ -6,7 +6,7 @@ export const profileEn = {
   tagline:
     "Creating responsive application solutions with clean design and reliable functionality.",
   about:
-    "I am a Web and Desktop Developer focused on building clean, responsive, and easy-to-use applications. I am currently studying Computer Science at Cakrawala University after graduating in Software Engineering from SMK Telekomunikasi Telesandi Bekasi.\n\nI have experience building web applications ranging from company profile websites and a school website revamp to internal company systems for project tracking, procurement, and order management. In my work, I mainly use React, Next.js, Laravel, TypeScript, Tailwind CSS, and Bootstrap, alongside VB.NET, C#, MySQL, and Microsoft SQL Server for desktop apps and databases. During my internship at PT TEKNOPRO SUKSES PERSADA and my time at SM Dev Creative, I worked closely with teams using Git to build new features and maintain existing applications.",
+    "I am a Full Stack and Desktop Developer focused on building clean, responsive, and easy-to-use applications. I have experience building web applications ranging from company profile websites and a school website revamp to internal company systems for project tracking, procurement, and order management. In my work, I mainly use React, Next.js, Laravel, TypeScript, Tailwind CSS, and Bootstrap, alongside VB.NET, C#, MySQL, and Microsoft SQL Server for desktop apps and databases. During my internship at PT TEKNOPRO SUKSES PERSADA and my time at SM Dev Creative, I worked closely with teams using Git to build new features and maintain existing applications.",
 } as const;
 
 export const projectsEn: Project[] = [

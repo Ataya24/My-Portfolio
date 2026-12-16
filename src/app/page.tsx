@@ -231,7 +231,7 @@ export default function HomePage() {
             {about.split("\n\n").map((paragraph, index) => (
               <p
                 key={index}
-                className="text-sm leading-7 text-foreground/80 sm:text-base sm:leading-8"
+                className="text-justify text-sm leading-7 text-foreground/80 sm:text-base sm:leading-8"
               >
                 {paragraph}
               </p>
