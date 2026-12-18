@@ -246,5 +246,12 @@ export const achievements: Achievement[] = [
     description: "Juara 2 Lomba Front End Dev Kategori SMA/K",
     image: "/I-Tecno-Ataya.webp",
   },
+  {
+    id: "ach-2",
+    title: "Kartika Cyber Hackathon 2026",
+    year: "2026",
+    description: "Peserta Kartika Cyber Hackathon 2026 (PUSSIBERAD TNI AD & CODEPOLITAN)",
+    image: "/Sertifikat-Kartika Cyber Hackathon 26.webp",
+  },
 ];
 

@@ -122,4 +122,11 @@ export const achievementsEn: Achievement[] = [
     description: "2nd Place in Front End Dev Competition, High School/Vocational Category",
     image: "/I-Tecno-Ataya.webp",
   },
+  {
+    id: "ach-2",
+    title: "Kartika Cyber Hackathon 2026",
+    year: "2026",
+    description: "Participant in Kartika Cyber Hackathon 2026 (PUSSIBERAD TNI AD & CODEPOLITAN)",
+    image: "/Sertifikat-Kartika Cyber Hackathon 26.webp",
+  },
 ];
