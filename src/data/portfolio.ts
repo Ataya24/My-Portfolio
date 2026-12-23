@@ -35,7 +35,7 @@ export type Achievement = {
 
 export const profile = {
   name: "Ataya Nafis Rizqulah",
-  title: "Front End Enthusiast | Full Stack Developer | Desktop Application Developer",
+  title: "Website & Desktop Application Developer",
   tagline:
     "Menciptakan solusi aplikasi yang responsif dengan desain yang bersih dan fungsionalitas yang andal.",
   about:
